@@ -63,8 +63,8 @@ const SKIN_EYE = ["#00e5ff", "#ff1744", "#ffab00", "#b2ff59", "#ffff00"];
 
 const MAP_NAMES = [" BLOOD ARENA", " GRAVEYARD", " INFERNO", " CYBER GRID", " FOREST"];
 
-const FOOD_NAMES = ["NAILONG", " APPLE", " BURGER", " MOUSE"];
-const FOOD_EMOJI = ["", "🍎", "🍔", "🐭"];
+const FOOD_NAMES = [" APPLE", " BURGER", " MOUSE"];
+const FOOD_EMOJI = ["🍎", "🍔", "🐭"];
 
 let snake = [];
 let food = {};
@@ -916,25 +916,12 @@ function drawGame() {
     ctx.fillStyle = glow;
     ctx.fillRect(food.x - tile, food.y - tile, tile * 3, tile * 3);
 
-    if (foodChoice === 0 && foodImg.complete && foodImg.naturalWidth > 0) {
-        ctx.drawImage(foodImg, food.x, food.y, tile, tile);
-    } else if (foodChoice === 0) {
-        ctx.save();
-        ctx.shadowColor = COLOR_FOOD;
-        ctx.shadowBlur = 16;
-        ctx.fillStyle = COLOR_FOOD;
-        ctx.beginPath();
-        ctx.roundRect(food.x + 6, food.y + 6, tile - 12, tile - 12, 8);
-        ctx.fill();
-        ctx.restore();
-    } else {
-        ctx.save();
-        ctx.font = (tile - 10) + "px Arial, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(FOOD_EMOJI[foodChoice], food.x + tile / 2, food.y + tile / 2 + 2);
-        ctx.restore();
-    }
+    ctx.save();
+    ctx.font = (tile - 10) + "px Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(FOOD_EMOJI[foodChoice], food.x + tile / 2, food.y + tile / 2 + 2);
+    ctx.restore();
 
     for (let i = snake.length - 1; i >= 0; i--) {
         if (i === 0 && headImg.complete && headImg.naturalWidth > 0) {
@@ -960,8 +947,8 @@ function drawGame() {
     if (countdownText !== "") {
         const fontSize = Math.min(80, canvas.width / 4);
         ctx.save();
-        ctx.fillStyle = "#fbff00";
-        ctx.shadowColor = "#e2e600";
+        ctx.fillStyle = "#ff1a1a";
+        ctx.shadowColor = "#ff0000";
         ctx.shadowBlur = 24;
         ctx.font = "800 " + fontSize + "px Inter, Arial, sans-serif";
         ctx.textAlign = "center";
